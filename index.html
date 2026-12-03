@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Shipment TRK-88492014 | SwiftLine Express Logistics</title>
+  <style>
+    :root {
+      --primary: #0f2942;
+      --primary-light: #1b436b;
+      --accent: #0070f3;
+      --success: #10b981;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Top Carrier Bar */
+    header {
+      background-color: var(--primary);
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-badge {
+      background: var(--accent);
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      display: flex;
+      gap: 20px;
+    }
+
+    /* Search Bar Strip */
+    .search-strip {
+      background: var(--primary-light);
+      padding: 16px 24px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .search-box {
+      display: flex;
+      width: 100%;
+      max-width: 960px;
+      gap: 10px;
+    }
+
+    .search-box input {
+      flex: 1;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .search-box button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 16px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Status Hero */
+    .status-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+    }
+
+    .tracking-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.6px;
+      font-weight: 600;
+    }
+
+    .tracking-number {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .copy-btn {
+      font-size: 0.75rem;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .eta-box {
+      text-align: right;
+    }
+
+    .eta-badge {
+      display: inline-block;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .eta-time {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .eta-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Visual Progress Tracker */
+    .progress-section {
+      margin-top: 24px;
+    }
+
+    .progress-bar-wrap {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      margin: 28px 0 12px;
+    }
+
+    .progress-line-bg {
+      position: absolute;
+      top: 14px;
+      left: 5%;
+      right: 5%;
+      height: 4px;
+      background: var(--border);
+      z-index: 1;
+    }
+
+    .progress-line-fill {
+      position: absolute;
+      top: 14px;
+      left: 5%;
+      width: 82%;
+      height: 4px;
+      background: var(--success);
+      z-index: 2;
+      transition: width 0.4s ease;
+    }
+
+    .step {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      width: 20%;
+    }
+
+    .step-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--success);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 2px var(--success);
+    }
+
+    .step.active .step-dot {
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(0, 112, 243, 0.25);
+      animation: pulse 1.8s infinite;
+    }
+
+    .step.pending .step-dot {
+      background: #fff;
+      color: var(--muted);
+      box-shadow: 0 0 0 2px var(--border);
+    }
+
+    .step-label {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .step.pending .step-label {
+      color: var(--muted);
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(0, 112, 243, 0.45); }
+      70% { box-shadow: 0 0 0 10px rgba(0, 112, 243, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 112, 243, 0); }
+    }
+
+    /* Live Corridor Banner */
+    .live-banner {
+      margin-top: 20px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .live-indicator {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+
+    .dot-live {
+      width: 10px;
+      height: 10px;
+      background: var(--success);
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Two-column details */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 720px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .eta-box { text-align: left; }
+    }
+
+    h2 {
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      font-size: 0.9rem;
+      border-bottom: 1px dashed #edf2f7;
+    }
+
+    .detail-row:last-child {
+      border-bottom: none;
+    }
+
+    .detail-key {
+      color: var(--muted);
+    }
+
+    .detail-val {
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* Simulated Route Map Box */
+    .route-visual {
+      background: linear-gradient(135deg, #e2e8f0 0%, #f1f5f9 100%);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .route-svg {
+      width: 100%;
+      height: 130px;
+      display: block;
+    }
+
+    /* Scan Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 26px;
+      margin-top: 8px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .scan-item {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .scan-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .scan-dot {
+      position: absolute;
+      left: -24px;
+      top: 4px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #94a3b8;
+      border: 2px solid #fff;
+    }
+
+    .scan-item.latest .scan-dot {
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0, 112, 243, 0.2);
+    }
+
+    .scan-time {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .scan-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .scan-loc {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Delivery Alerts */
+    .alert-form {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .alert-form input {
+      flex: 1;
+      min-width: 200px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    .alert-form button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 16px 40px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <span>SWIFTLINE</span>
+      <span class="brand-badge">Express Logistics</span>
+    </div>
+    <div class="nav-links">
+      <span>Track</span>
+      <span>Manage Delivery</span>
+      <span>Support</span>
+    </div>
+  </header>
+
+  <div class="search-strip">
+    <div class="search-box">
+      <input type="text" id="trackInput" value="TRK-88492014" aria-label="Tracking Number" />
+      <button onclick="refreshStatus()">Track</button>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- Primary Status Card -->
+    <section class="card">
+      <div class="status-header">
+        <div>
+          <div class="tracking-label">Tracking Number</div>
+          <div class="tracking-number">
+            <span id="trkDisplay">TRK-88492014</span>
+            <button class="copy-btn" onclick="copyTracking()">Copy</button>
+          </div>
+          <div style="font-size: 0.85rem; color: var(--muted); margin-top: 4px;">
+            Service: <strong>Express Priority Ground</strong> &bull; Signature Required
+          </div>
+        </div>
+
+        <div class="eta-box">
+          <div class="eta-badge">🚚 Out for Delivery &bull; ~1 Hour Away</div>
+          <div class="eta-time">Today, Dec 3 by 5:03 PM MST</div>
+          <div class="eta-sub">New Mexico Time (Mountain Standard Time)</div>
+        </div>
+      </div>
+
+      <!-- 5-Stage Progress Bar -->
+      <div class="progress-section">
+        <div class="progress-bar-wrap">
+          <div class="progress-line-bg"></div>
+          <div class="progress-line-fill"></div>
+
+          <div class="step">
+            <div class="step-dot">✓</div>
+            <div class="step-label">Label Created</div>
+          </div>
+          <div class="step">
+            <div class="step-dot">✓</div>
+            <div class="step-label">Picked Up</div>
+          </div>
+          <div class="step">
+            <div class="step-dot">✓</div>
+            <div class="step-label">In Transit</div>
+          </div>
+          <div class="step active">
+            <div class="step-dot">🚚</div>
+            <div class="step-label">Out for Delivery</div>
+          </div>
+          <div class="step pending">
+            <div class="step-dot">5</div>
+            <div class="step-label">Delivered</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Telemetry Bar -->
+      <div class="live-banner">
+        <div class="live-indicator">
+          <span class="dot-live"></span>
+          <span>
+            <strong>Courier En Route:</strong> Vehicle #NM-412 is approximately
+            <strong id="countdownText">60 minutes</strong> away from <strong>610 N Lake St</strong>.
+          </span>
+        </div>
+        <div style="font-size: 0.82rem; color: var(--muted);">
+          Last GPS Ping: <strong>Dec 3, 2026 &bull; 4:03 PM MST</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recipient & Route Preview -->
+    <div class="grid-2">
+      <section class="card">
+        <h2>Delivery &amp; Recipient Details</h2>
+        <div class="detail-row">
+          <span class="detail-key">Receiver Name</span>
+          <span class="detail-val">Robert Bliven</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Destination Address</span>
+          <span class="detail-val">610 N Lake St</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Shipment Date</span>
+          <span class="detail-val">December 3, 2026</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Time Zone</span>
+          <span class="detail-val">New Mexico (MST / UTC-7)</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Package Weight / Pieces</span>
+          <span class="detail-val">4.8 lbs (1 Piece)</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-key">Proof of Delivery</span>
+          <span class="detail-val">Direct Signature Required</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Live Corridor Proximity</h2>
+        <div class="route-visual">
+          <svg class="route-svg" viewBox="0 0 400 120" xmlns="http://www.w3.org/2000/svg">
+            <!-- Road line -->
+            <line x1="35" y1="65" x2="365" y2="65" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round" />
+            <line x1="35" y1="65" x2="305" y2="65" stroke="#10b981" stroke-width="6" stroke-linecap="round" />
+            <!-- Hub Node -->
+            <circle cx="35" cy="65" r="8" fill="#0f2942" />
+            <text x="35" y="95" font-size="11" text-anchor="middle" fill="#475569" font-weight="600">NM Local Hub</text>
+            <!-- Courier Truck Node (1 hr out) -->
+            <circle cx="305" cy="65" r="11" fill="#0070f3" />
+            <text x="305" y="42" font-size="11" text-anchor="middle" fill="#0070f3" font-weight="700">~1 hr away</text>
+            <!-- Destination Node -->
+            <circle cx="365" cy="65" r="9" fill="#0f2942" />
+            <text x="355" y="95" font-size="11" text-anchor="middle" fill="#0f2942" font-weight="700">610 N Lake St</text>
+          </svg>
+        </div>
+        <p style="font-size: 0.84rem; color: var(--muted); margin-top: 12px;">
+          Driver is currently completing stops along the North Lake corridor. Please ensure someone is available at <strong>610 N Lake St</strong> to sign for <strong>Robert Bliven</strong>.
+        </p>
+      </section>
+    </div>
+
+    <!-- Scan History -->
+    <section class="card">
+      <h2>Shipment Travel History (New Mexico Time — MST)</h2>
+      <div class="timeline">
+        <div class="scan-item latest">
+          <div class="scan-dot"></div>
+          <div class="scan-time">December 3, 2026 &bull; 4:03 PM MST</div>
+          <div class="scan-title">Out for Delivery — Final Approach (~1 Hour to Destination)</div>
+          <div class="scan-loc">En route to 610 N Lake St &bull; Estimated arrival 5:03 PM MST</div>
+        </div>
+
+        <div class="scan-item">
+          <div class="scan-dot"></div>
+          <div class="scan-time">December 3, 2026 &bull; 2:15 PM MST</div>
+          <div class="scan-title">Departed Local Delivery Facility</div>
+          <div class="scan-loc">New Mexico Regional Distribution Center &bull; Loaded onto Route Vehicle #NM-412</div>
+        </div>
+
+        <div class="scan-item">
+          <div class="scan-dot"></div>
+          <div class="scan-time">December 3, 2026 &bull; 11:40 AM MST</div>
+          <div class="scan-title">Arrived at Destination Sort Facility</div>
+          <div class="scan-loc">New Mexico Metro Hub</div>
+        </div>
+
+        <div class="scan-item">
+          <div class="scan-dot"></div>
+          <div class="scan-time">December 3, 2026 &bull; 8:10 AM MST</div>
+          <div class="scan-title">Picked Up by Carrier</div>
+          <div class="scan-loc">Origin Fulfillment Center</div>
+        </div>
+
+        <div class="scan-item">
+          <div class="scan-dot"></div>
+          <div class="scan-time">December 3, 2026 &bull; 6:30 AM MST</div>
+          <div class="scan-title">Shipping Label Created &amp; Shipment Information Sent</div>
+          <div class="scan-loc">Addressed to Robert Bliven, 610 N Lake St</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Delivery Notifications -->
+    <section class="card">
+      <h2>SMS &amp; Email Delivery Alerts</h2>
+      <p style="font-size: 0.88rem; color: var(--muted);">
+        Receive instant confirmation when the package is signed for at 610 N Lake St.
+      </p>
+      <div class="alert-form">
+        <input type="text" id="alertContact" placeholder="Enter mobile number or email address" />
+        <button onclick="subscribeAlert()">Enable Alerts</button>
+      </div>
+      <div id="alertConfirm" style="font-size: 0.85rem; color: #065f46; margin-top: 8px; display: none;">
+        ✓ Live delivery notifications enabled for TRK-88492014.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 SwiftLine Express Logistics. All timestamps displayed in New Mexico Time (MST).
+  </footer>
+
+  <script>
+    function copyTracking() {
+      const trk = document.getElementById("trkDisplay").innerText;
+      navigator.clipboard.writeText(trk);
+      alert("Copied tracking number: " + trk);
+    }
+
+    function refreshStatus() {
+      const val = document.getElementById("trackInput").value.trim();
+      if (val) {
+        document.getElementById("trkDisplay").innerText = val;
+      }
+    }
+
+    function subscribeAlert() {
+      const contact = document.getElementById("alertContact").value.trim();
+      if (!contact) {
+        alert("Please enter an email address or phone number.");
+        return;
+      }
+      document.getElementById("alertConfirm").style.display = "block";
+      document.getElementById("alertContact").value = "";
+    }
+
+    // Subtle live countdown starting at 60 minutes
+    let secondsRemaining = 3600;
+    setInterval(() => {
+      if (secondsRemaining > 60) {
+        secondsRemaining--;
+        const mins = Math.ceil(secondsRemaining / 60);
+        document.getElementById("countdownText").innerText = mins + " minutes";
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
